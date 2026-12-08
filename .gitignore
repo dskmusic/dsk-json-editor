@@ -1,0 +1,6 @@
+bin/
+*.exe
+ejemplo.json
+.backups/
+CREAR BACKUP.pyw
+Thumbs.db

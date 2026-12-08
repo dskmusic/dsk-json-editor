@@ -1,0 +1,24 @@
+{
+  "app": "DSK JSON Editor",
+  "version": 1.0,
+  "activo": true,
+  "licencia": null,
+  "autor": {
+    "nombre": "DSK",
+    "web": "https://www.dskmusic.com/dsk_dev_redirect.php",
+    "contacto": { "email": null, "redes": ["web", "youtube", "bandcamp"] }
+  },
+  "tema": { "modo": "oscuro", "colores": ["#1e1e1e", "#007acc", "#ce9178"], "fuente": { "nombre": "Cascadia Mono", "tamano": 11 } },
+  "archivos_recientes": [
+    { "ruta": "C:\\datos\\config.json", "tamano_kb": 12.5, "modificado": "2026-12-08T20:00:00Z" },
+    { "ruta": "C:\\datos\\usuarios.json", "tamano_kb": 340, "modificado": "2026-12-01T09:30:00Z" }
+  ],
+  "usuarios": [
+    { "id": 1, "nombre": "Ana", "roles": ["admin", "editor"], "activo": true, "puntos": 1520.75 },
+    { "id": 2, "nombre": "Luis", "roles": ["lector"], "activo": false, "puntos": -3 },
+    { "id": 3, "nombre": "María \"la jefa\"", "roles": [], "activo": true, "puntos": 1e3 }
+  ],
+  "texto": "Línea 1\nLínea 2\tcon tabulador y unicode: \u00e9 \u2665",
+  "matriz": [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+  "vacio": { "objeto": {}, "array": [] }
+}

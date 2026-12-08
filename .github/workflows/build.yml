@@ -1,0 +1,50 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile (csc from .NET Framework 4, preinstalled on Windows)
+        shell: cmd
+        working-directory: src
+        run: build.bat
+
+      - name: Check output
+        shell: pwsh
+        run: |
+          if (!(Test-Path DSKJsonEditor.exe)) { throw "Build failed: DSKJsonEditor.exe not found" }
+          Get-Item DSKJsonEditor.exe | Select-Object Name, Length
+          (Get-FileHash DSKJsonEditor.exe -Algorithm SHA256).Hash.ToLower() + "  DSKJsonEditor.exe" | Set-Content DSKJsonEditor.exe.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DSKJsonEditor
+          path: |
+            DSKJsonEditor.exe
+            DSKJsonEditor.exe.sha256
+
+      - name: Publish release (only on v* tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @"
+          **Download / Descarga:** ``DSKJsonEditor.exe`` (Windows 10/11, no installer, no dependencies / sin instalador ni dependencias).
+          Unsigned executable: Windows SmartScreen may warn — *More info → Run anyway*. SHA-256 in ``DSKJsonEditor.exe.sha256``.
+          Ejecutable sin firmar: SmartScreen puede avisar — *Más información → Ejecutar de todas formas*.
+          "@
+          gh release create "${{ github.ref_name }}" DSKJsonEditor.exe DSKJsonEditor.exe.sha256 examples/example.json `
+            --title "DSK JSON Editor ${{ github.ref_name }}" --notes $notes --generate-notes
